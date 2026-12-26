@@ -9,8 +9,8 @@ interface FavoriteButtonProps {
   //recipes : Recipe[] ;
 
   recette : Recipe ;
-  isFavorite : boolean ;
-  onToggle : (isFavorite : boolean , recette : Recipe ) => void ;
+  isFavorite : (id : number) =>  boolean ;
+  onToggle : (id : number ) => void ;
 }
 
 const FavoriteButton = ({onToggle , recette , isFavorite} : FavoriteButtonProps) => {
@@ -19,9 +19,9 @@ const FavoriteButton = ({onToggle , recette , isFavorite} : FavoriteButtonProps)
  return(
     <Button
       color="primary"
-      onClick={() => onToggle(isFavorite , recette)}
+      onClick={() => onToggle(recette.id)}
     >
-     Add-Favorite
+    {!isFavorite(recette.id) ? "Ajoutez aux Favoris" : "Cette Recette fait déja partie des favorites"}
     </Button>
  ) ;
 

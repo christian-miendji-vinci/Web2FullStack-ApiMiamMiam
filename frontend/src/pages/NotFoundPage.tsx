@@ -5,7 +5,7 @@ import {Link} from "react-router" ;
 const NotFoundPage = () => {
    return(
     <>
-      <Typography variant="h4" component="h1">Page introuvable</Typography> 
+      <Typography variant="h2" component="h1">Page introuvable 404</Typography> 
       <Button component={Link} to="/">Retour aux Recette</Button>  
     </>
    )

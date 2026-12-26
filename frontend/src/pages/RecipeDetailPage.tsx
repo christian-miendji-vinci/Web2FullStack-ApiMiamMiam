@@ -1,24 +1,37 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import RecipeDetails from "../components/RecipeDetails";
-import type { Recipe } from "../models/recipe";
+//import type { Recipe } from "../models/recipe";
 import { Button, IconButton, Stack, Typography } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility" ;
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff" ;
 import { Link, useNavigate, useParams } from "react-router";
+import type { Recipe } from "../models/recipe";
+import type { User } from "../models/user";
+//import { useRecipes } from "../hooks/useRecipes";
+//import { getRecipe } from "../services/recipes.service";
 
 interface RecipeDetailsPageProps {
-    recipes : Recipe[] ;
+    recipe : Recipe | null ;
     onDelete : (id : number) => void ;
+    setId: (id: number) => void ;
+    user : User | null ;
 }
 
-const RecipeDetailPage = ({recipes , onDelete }: RecipeDetailsPageProps) => {
+const RecipeDetailPage = ({recipe , onDelete, setId , user}: RecipeDetailsPageProps) => {
   const [isMasque , setIsMasque] = useState(false) ;
-  const { id } = useParams() ;
+  const { id } = useParams();
+  //const {recipe} = useRecipes() ;
+
   const navigate = useNavigate() ;
 
-  const oneRecipe = recipes.find((r) => r.id === Number(id)) ;
+  useEffect(() => { //Ici on utilise useEffect car l'url ne fait pas partir de React , react ne lit pas
+    if (!id && isNaN(Number(id))) return;    
+    setId(Number(id)); //C'est ici qu'on met à jour l'id de notre /hooks/useRecipe()
+  });
 
-  if(!oneRecipe) {
+  //const oneRecipe = recipes.find((r) => r.id === Number(id)) ;
+ 
+  if(recipe === null) {
     return(
         <>
            <Typography>Recette Introuvable</Typography>
@@ -27,15 +40,21 @@ const RecipeDetailPage = ({recipes , onDelete }: RecipeDetailsPageProps) => {
     )
   }
 
+  const canDelete = user !== null && (user.id === recipe.authorId || user.role === "admin") ;
   const handleDelete = () => {
-     onDelete(oneRecipe.id) ;
+    if(canDelete === true) {
+      onDelete(recipe.id) ;
      navigate("/" , {replace: true}) ;
+    }
+     
   }
 
   const masquerRecipelist = () => {
      setIsMasque((prev) => !prev) ;
   } ;
   
+  
+
    return(
      //<RecipeDetails recipe={recipes[0]}/>
       <Stack direction="row" spacing={1} sx={{ alignItems: "center"}}>
@@ -45,10 +64,11 @@ const RecipeDetailPage = ({recipes , onDelete }: RecipeDetailsPageProps) => {
               {isMasque ? "Reafficher nos détails de recette" : 
                   <>
                     <Button onClick={() => navigate(-1)} >Retour</Button>
-                    <RecipeDetails recipe={oneRecipe}/>
-                    <Button color="error" onClick={handleDelete} >Supprimer</Button>
+                    <RecipeDetails recipe={recipe}/>
+                    <Button color="error" onClick={handleDelete}>Supprimer</Button>
                   </> 
               }
+              
       </Stack>
 
    )

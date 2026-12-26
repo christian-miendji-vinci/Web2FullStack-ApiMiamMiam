@@ -15,9 +15,11 @@ import { Link } from "react-router";
 
 interface RecipeCardProps {
   recipe : Recipe ;
-  isFavorite : boolean ;
+  //isFavorite : boolean ;
+  isFavorite : (id : number) => boolean ;
   onDelete : (id : number) => void ;
-  onToggle : (isFavorite : boolean , recipe : Recipe) => void ;
+ // onToggle : (isFavorite : boolean , recipe : Recipe) => void ;
+  onToggle : (id : number) => void ;
 }
 
 const RecipeCard = ({ recipe , onDelete , onToggle , isFavorite} : RecipeCardProps) => {
@@ -58,7 +60,7 @@ const RecipeCard = ({ recipe , onDelete , onToggle , isFavorite} : RecipeCardPro
 
        </CardContent>
        <CardActions>
-        <Button size="small" component={Link} to="/recipes/:id">Voir la recette</Button>
+        <Button size="small" component={Link} to={`/recipes/${recipe.id}`}>Voir la recette</Button>
         <FavoriteButton isFavorite={isFavorite} recette={recipe} onToggle={onToggle}/>
        </CardActions>
        <CardActions>

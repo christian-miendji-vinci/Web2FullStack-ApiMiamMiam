@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1,
+    "email": "admin@miammiam.be",
+    "password": "admin",
+    "first_name": "Admin",
+    "last_name": "MiamMiam",
+    "role": "admin",
+    "favorites": [
+      4
+    ],
+    "created_at": "2026-09-01T08:00:00.000Z",
+    "updated_at": "2026-09-01T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "email": "alice@vinci.be",
+    "password": "alice",
+    "first_name": "Alice",
+    "last_name": "Dupont",
+    "role": "user",
+    "favorites": [
+      3
+    ],
+    "created_at": "2026-09-01T08:00:00.000Z",
+    "updated_at": "2026-09-01T08:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "email": "bob@vinci.be",
+    "password": "bob",
+    "first_name": "Bob",
+    "last_name": "Martin",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-09-01T08:00:00.000Z",
+    "updated_at": "2026-09-01T08:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "email": "charlie@vinci.be",
+    "password": "$2b$10$ne1KC7YKeZy3eeRhH7nIVOv/DeHTC3umVk0JKbjMtPRP.3yn.lXnm",
+    "first_name": "Charlie",
+    "last_name": "Leroy",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-14T20:34:39.659Z",
+    "updated_at": "2026-12-14T20:34:39.659Z"
+  },
+  {
+    "id": 5,
+    "email": "tomma@vinci.be",
+    "password": "$2b$10$uzcw4qxZrHJxH0ET.yqYDevte4TtXMsGc9Ixmjl8Utngjotq7BlCa",
+    "first_name": "Tomma",
+    "last_name": "pierre",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T13:21:34.200Z",
+    "updated_at": "2026-12-15T13:21:34.200Z"
+  },
+  {
+    "id": 6,
+    "email": "tomma@vinci.com",
+    "password": "$2b$10$MtVnE75jG7E59LP8skxVN.elNBbXOju0qEQ/hgbiDOCrmztIwltGq",
+    "first_name": "tomma",
+    "last_name": "pierre",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T13:23:02.962Z",
+    "updated_at": "2026-12-15T13:23:02.962Z"
+  },
+  {
+    "id": 7,
+    "email": "miendjibrad@vinci.com",
+    "password": "$2b$10$Ww5yCz5JkTnurpWExXateOzr8kt.X65aybyjugWUhFLghFooZSgy2",
+    "first_name": "Miendji",
+    "last_name": "Brad",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T13:38:49.719Z",
+    "updated_at": "2026-12-15T13:38:49.719Z"
+  },
+  {
+    "id": 8,
+    "email": "brad@gmail.com",
+    "password": "$2b$10$h20uDUnaiIUe/gf98t8T9Ojn0N2l9OcHLk7tvteVnmXdzaQ/ovLoS",
+    "first_name": "Miendji",
+    "last_name": "Brad",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T13:43:37.526Z",
+    "updated_at": "2026-12-15T13:43:37.526Z"
+  },
+  {
+    "id": 9,
+    "email": "tom@vinci.com",
+    "password": "$2b$10$IpJ/uRmPQIE.ZhcHqFR.5.Ge1cSt4ZtKFK8WeNkEW4PK2VoBapIgi",
+    "first_name": "tom",
+    "last_name": "tom",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T13:55:26.875Z",
+    "updated_at": "2026-12-15T13:55:26.875Z"
+  },
+  {
+    "id": 10,
+    "email": "samuel@vinci.be",
+    "password": "$2b$10$Gls8xM6643Oq.Tw//BAfJOkDoIxWt.nv076mEwVfKwwu1yZITKnGK",
+    "first_name": "samuel",
+    "last_name": "sam",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T14:14:19.137Z",
+    "updated_at": "2026-12-15T14:14:19.137Z"
+  },
+  {
+    "id": 11,
+    "email": "tam@gmail.com",
+    "password": "$2b$10$P4UIQmPlp/FEQr/WnvIKh.q/INidnRIt74ss.FvejWOO7JfPp4VUe",
+    "first_name": "tamma",
+    "last_name": "tam",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:12:51.654Z",
+    "updated_at": "2026-12-15T15:12:51.654Z"
+  },
+  {
+    "id": 12,
+    "email": "sela@gmail.com",
+    "password": "$2b$10$6QGPj61lwfC1GGb1xje/Uey4HpuhrTxo/t0La16ia0bg/m68ns.wK",
+    "first_name": "sela",
+    "last_name": "sala",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:32:37.542Z",
+    "updated_at": "2026-12-15T15:32:37.542Z"
+  },
+  {
+    "id": 13,
+    "email": "karajona@gmail.com",
+    "password": "$2b$10$uTeN4toiV38v09ey61F/FuzDH2aCqYIbFmnvu/J9vhxNhq3DGCZnq",
+    "first_name": "kara",
+    "last_name": "jona",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:43:34.849Z",
+    "updated_at": "2026-12-15T15:43:34.849Z"
+  },
+  {
+    "id": 14,
+    "email": "p@gmail.com",
+    "password": "$2b$10$6QyqDDtdthwpcE7n2klGK.QrTUMdEX8eEA3uwMc04wbq/U8d0uc/.",
+    "first_name": "pierre",
+    "last_name": "pierre",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:46:43.537Z",
+    "updated_at": "2026-12-15T15:46:43.537Z"
+  },
+  {
+    "id": 15,
+    "email": "brisel@vinci.be",
+    "password": "$2b$10$BHkbJf0eunWHI8OYjDS7g.058nYqiW91/t8UCy5RwD4aIRx9c5mGO",
+    "first_name": "Brisel",
+    "last_name": "Lamagho",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:52:50.125Z",
+    "updated_at": "2026-12-15T15:52:50.125Z"
+  },
+  {
+    "id": 16,
+    "email": "pomme@gmail.be",
+    "password": "$2b$10$27VFoOxunF0WYvCCeD/xPOt2qILMgzdf6T6TeErKWnzBNzE2z0I4y",
+    "first_name": "Pomme",
+    "last_name": "pomme",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T15:56:43.831Z",
+    "updated_at": "2026-12-15T15:56:43.832Z"
+  },
+  {
+    "id": 17,
+    "email": "bbbb@vinci.be",
+    "password": "$2b$10$Lo1oVJXMHTix8Rlruk3mkOd85i2/POjZZtRYeFOlCtuZ4mzfU2Nuy",
+    "first_name": "bbbbbb",
+    "last_name": "bbbbbbbbb",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T16:06:12.952Z",
+    "updated_at": "2026-12-15T16:06:12.952Z"
+  },
+  {
+    "id": 18,
+    "email": "mm@vinc.be",
+    "password": "$2b$10$uTa4ec4QAfcgmUaE/tNMvO10UejMj1n6Z8WLA6wk2FPYfYNf63N4O",
+    "first_name": "lllllllll",
+    "last_name": "mmmmmmmmm",
+    "role": "user",
+    "favorites": [],
+    "created_at": "2026-12-15T16:13:24.850Z",
+    "updated_at": "2026-12-15T16:13:24.850Z"
+  }
+]

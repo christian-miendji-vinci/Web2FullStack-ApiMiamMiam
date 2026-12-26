@@ -6,8 +6,8 @@ import type { Recipe } from "../models/recipe";
 interface RecipeListProps {
   recipes:Recipe[] ;
   onDelete : (id : number) => void ;
-  isFavorite : boolean ;
-  onToggle : (isFavorite : boolean , recipe : Recipe) => void ;
+  isFavorite : (id : number)=> boolean ;
+  onToggle : (id : number) => void ;
 }
 
 const RecipeList = ({recipes , onDelete , isFavorite , onToggle} : RecipeListProps) => {

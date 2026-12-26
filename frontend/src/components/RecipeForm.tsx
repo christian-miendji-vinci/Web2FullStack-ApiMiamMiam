@@ -1,13 +1,16 @@
 import { Button, IconButton, MenuItem, Rating, Stack, TextField, Typography } from "@mui/material";
-import { useState, type ChangeEvent ,  type SyntheticEvent} from "react";
+import { useState , type ChangeEvent ,  type SyntheticEvent} from "react";
 import { categories } from "../data/categories";
 import { createtags } from "../data/tags";
 import { Delete as DeleteIcon } from "@mui/icons-material";
 import type { NewRecipe } from "../models/recipe";
 import { useNavigate } from "react-router";
+import {  clearDraft } from "../utils/storage";
+import { useRecipeDraft, type IngredientsInput } from "../hooks/useRecipeDraft";
+
 //import { recipes } from "../data/recipes";
 
- interface RecipeFormData {
+/* export interface RecipeFormData {
     title : string ;
     description : string ;
     imageUrl : string ;
@@ -15,33 +18,49 @@ import { useNavigate } from "react-router";
     cookTime : string ;
     difficulty : string ;
     categoriyId : string ;
- } 
+ }*/ 
 
  interface RecipeFormProps {
-  onAdd : (recipe : NewRecipe) => number;
+  onAdd : (newRecipe : NewRecipe) => Promise<void>;
  }
 
  // -------- Cette partie concerne les ingrédients : ------------------
- interface IngredientsInput {
+ /*export interface IngredientsInput {
    key: number ;
    name : string ;
    quantity: string ;
    unit: string ;
- }
+ }*/
 
  export type Ingredient = Omit<IngredientsInput , "key"> ;
 
  // ----- un type ici peut être l'un des 3 jamais les trois
- type IngredientField = "name" | "quantity" | "unit" ;
+ export type IngredientField = "name" | "quantity" | "unit" ;
  
- interface StepsInput {
+/* export interface StepsInput {
    key : number ;
    champsTexte : string ;
- }
+ }*/
+
+ /**export interface DraftData {
+    form : RecipeFormData ;
+    ingredients : IngredientsInput[] ;
+    steps : StepsInput[] ;
+ }**/
 
 
 const RecipeForm = ({onAdd} : RecipeFormProps) => {
-  const [form , setForm] = useState<RecipeFormData>({
+  /*const [initialForm] = useState<RecipeFormData>({ ----------> autre seance a été deplace dans /src/hooks/useRecipeDrafts.ts
+     title: "",
+     description:"",
+     imageUrl: "",
+     prepTime:"",
+     cookTime:"",
+     difficulty:"",
+     categoriyId: ""
+  }) ;*/
+
+  /**const [form , setForm] = useState<RecipeFormData>({ // ---> était valide jusqu'à la seance 17 ou on veut enregistrer le brouillon de formulaire écrit par l'utilisateur !!
      title: "",
      description:"",
      imageUrl: "",
@@ -49,15 +68,34 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
      cookTime:"",
      difficulty:"",
      categoriyId: ""  
-  }) ;
-  const [ingredients , setIngredients] = useState<IngredientsInput[]>([]) ;  //  ----------------  ------- Ceci concerne nos Ingrédients --------------------------- --------------------------
-  const [steps , setSteps] = useState<StepsInput[]>([]) ; // --------------->  les etapes de cuisson !!
+  }) ;**/
 
+  /*const [form , setForm] = useState<RecipeFormData>( // ---------> /src/hooks/useRecipeDrafts.ts
+    () => loadDraft()?.form ?? initialForm
+  ) ;*/
+
+  /*const [ingredients , setIngredients] = useState<IngredientsInput[]>(() => loadDraft()?.ingredients ?? [] ) ;   //  ----------------  ------- Ceci concerne nos Ingrédients --------------------------- --------------------------
+  const [steps , setSteps] = useState<StepsInput[]>(() => loadDraft()?.steps ?? [] ) ;   // --------------->  les etapes de cuisson !!
+  */
+  const {form , ingredients , steps , setForm , addIngredient , removeIngredient , updapteSteps , updateIngredients ,addSteps , removeSteps } = useRecipeDraft() ;
   const [submitted , setSubmitted] = useState(false) ;
-  const [val , setVal] = useState<number | null>(2) ; 
+  const [val , setVal] = useState<number | null>(form.difficulty === "" ? null : Number(form.difficulty)) ; //Ceci c'était l'IA qui a fait tu ne vas jamais comprendre car tu n'as pas réfléchis sur ça !!
   const navigate = useNavigate() ;
 
 
+  /*useEffect(() => { ------------->/src/hooks/useRecipeDrafts.ts
+    saveDraft(
+      {
+        form ,
+        ingredients ,
+        steps
+      }
+    ) ;
+  } , [form , ingredients , steps]) ;*/
+
+
+
+  /*
   // ------------- Ajouter un Ingrédient ----------------------------------------- -----------------------------------
   const addIngredient = () => setIngredients([...ingredients, {key: Date.now() , name: "", quantity: "" , unit: "g"}]) ;
 
@@ -79,16 +117,16 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
       steps.map((step) => step.key === key ? {...step , [champText] : value} : step)
  ) ;
  // ------------------------ ----------------------------------------------------
- const removeSteps = (key : number) => setSteps(steps.filter((step) => step.key !== key)) ;
+ const removeSteps = (key : number) => setSteps(steps.filter((step) => step.key !== key)) ; */
 
 
 
  const handleChange = (event : ChangeEvent<HTMLInputElement | HTMLTextAreaElement> ) =>  {
     const {name , value} = event.target ;
     setForm({...form , [name] : value}) ;
+
+     
   } ;
-  
-  
   const titleError = form.title.trim().length < 3 ;
   const prepTimeError = form.prepTime === "" || Number(form.prepTime) < 0 ;
 
@@ -108,21 +146,21 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
   //on fait pareils avec les etapes !!
   const stepsWithoutKey = steps.map((stp) => stp.champsTexte) ;
 
-  const handleSubmit = (event : SyntheticEvent ) => {
-     event.preventDefault() ;
-     onAdd({title: form.title , description: form.description , imageUrl: form.imageUrl , prepTime:Number(form.prepTime) , cookTime: Number(form.cookTime) , servings: 1 , difficulty: Number(form.difficulty) , categoryId: Number(form.categoriyId) ,  tags: createtags ,  ingredients : newIngre ,  steps : stepsWithoutKey }) ;
-     setSubmitted(true) ;
-     if(!isValid) return ;
+  const handleSubmit = async (event : SyntheticEvent ) => {
+    event.preventDefault();
+    setSubmitted(true);
+
+    if(!isValid) return ;
       
-     const qtty = ingredients.map((ingredient) => Number(ingredient.quantity)) ;
-     const simplyStep = steps.map((step) => step.champsTexte) ;
-     if(steps.length < 1) return ;
-    
-     navigate("/recipes/:id") ;
-     console.log({...form , prepTime: Number(form.prepTime) });
-     console.log({...ingredients , qtty , simplyStep});
-     
-     
+    const qtty = ingredients.map((ingredient) => Number(ingredient.quantity)) ;
+    const simplyStep = steps.map((step) => step.champsTexte) ;
+    if(steps.length < 1) return ;
+
+    onAdd({title: form.title , description: form.description , imageUrl: form.imageUrl , prepTime:Number(form.prepTime) , cookTime: Number(form.cookTime) , servings: 1 , difficulty: Number(form.difficulty) , categoryId: Number(form.categoriyId) ,  tags: createtags ,  ingredients : newIngre ,  steps : stepsWithoutKey });
+
+  
+    console.log({...form , prepTime: Number(form.prepTime) });
+    console.log({...ingredients , qtty , simplyStep});
   } ;
 
 
@@ -158,13 +196,17 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
         />
          
 
-        <TextField select name="categoryId" value={form.categoriyId} onChange={handleChange}>
+        <TextField select name="categoriyId" value={form.categoriyId} onChange={handleChange}>
           {
-          categories.map( (cat) =><MenuItem value={cat.id}>{cat.name} {cat.description}</MenuItem> )
+          categories.map( (cat) =><MenuItem  key={cat.id} value={cat.id}> {cat.name}</MenuItem> )
           }
-        </TextField>  
+        </TextField> 
+
         <Typography> Difficulty</Typography>
-        <Rating max={6}  name="difficulty" value={val}  onChange={(event, newValue) => setVal(newValue)} />
+        <Rating max={5}  name="difficulty" value={val}  onChange={(event , newValue) => {
+               setVal(newValue) ;
+               setForm({...form , difficulty: String(newValue ?? "1")})
+        }} />
 
 
         <Typography>Nos ingredients par ici </Typography>
@@ -236,8 +278,10 @@ const RecipeForm = ({onAdd} : RecipeFormProps) => {
      
        
         
-      <Button onClick={() => navigate(-1)} color="error">Annuler</Button>  
-     <Button type="submit" variant="contained">Créer la Recette</Button>
+      <Button onClick={() => navigate(-1)} color="error">Annuler</Button>
+      <Button onClick={() => clearDraft()}>Effacer le Brouillon</Button>  
+      <Button type="submit" variant="contained">Créer la Recette</Button>
+      
      </Stack>
     </>
   )

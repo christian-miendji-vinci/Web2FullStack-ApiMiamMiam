@@ -1,13 +1,14 @@
 import { TextField } from "@mui/material";
 
 
+
 interface SearchBarProps {
     value :string ;
     onChange : (value : string) => void ;
 }
 
 const SearchBar = ({value , onChange} : SearchBarProps) => {
-    
+   
     return (
         <TextField 
            label="Rechercher une recette"
@@ -15,6 +16,7 @@ const SearchBar = ({value , onChange} : SearchBarProps) => {
            onChange={(e) => onChange(e.target.value)} 
            fullWidth   
         />
+
     ) ;
 } ;
 

@@ -1,7 +1,7 @@
 import { Card, CardActions, CardContent, CardMedia, IconButton, Stack, Typography } from "@mui/material";
 //import {recipes} from "../data/recipes"; 
 import type { Recipe } from "../models/recipe";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Remove from "@mui/icons-material/Remove";
 import Add from "@mui/icons-material/Add";
 
@@ -12,6 +12,16 @@ interface RecipesDetailsProps {
 const RecipeDetails = ({recipe} : RecipesDetailsProps) => {
    //const recName = recipes.find((rec) => rec.id === recipe.id) ;
    const [serving , setServings] =  useState(recipe.servings) ;
+    
+   // ici je n'ai pas compris ce que ça doit faire exactement !!!
+   //premier rendu de quoi ? le titre lié à cette recette ? 
+   //page 5/19 séance 17
+   //Que ce passerait- il si on avait mis [recipe.title] ? 
+   //C'est quoi un rendu 
+   useEffect(() => { 
+       document.title = `${recipe.title}-MiamMiam` //2- ceci à jour ?
+   }, [recipe.title]) ; //1- Dois je comprendre que en mettant ceci à jour ça met
+   
    
    const decrement = () => setServings((sev) => sev - 1) ;
    const increament = () => setServings((sev) => sev + 1) ;

@@ -3,14 +3,16 @@ import { AppBar, Button, Container, Toolbar, Typography } from "@mui/material";
 //import {AppBar , Toolbar} from "@mui/material" ;
 
 import { Link , Outlet } from "react-router";
+import type { User } from "../models/user";
 
 
-/**interface PageLayoutProps {
-    title: string ;
-    children :ReactNode ;
-}**/
+interface PageLayoutProps {
+   onLogout: () => void ;
+   isLoggedIn: boolean ;
+   user : User | null ;
+}
 
-const PageLayout = () => {
+const PageLayout = ({user , isLoggedIn , onLogout} : PageLayoutProps) => {
 
     /**return<div className="page">
          <header>
@@ -30,7 +32,22 @@ const PageLayout = () => {
          <Toolbar>
             <Typography variant="h6" sx={{ flexGrow: 1 }}>MiamMiam</Typography>
             <Button component={Link} to="/" color="inherit">Recettes</Button>
-            <Button component={Link} to="/recipes/new" color="inherit">Ajouter</Button>
+            {
+               isLoggedIn && <Button component={Link} to="/recipes/new" color="inherit">Ajouter</Button> // <-> if(isLoggedIn) { <Button> ....}
+            }
+            {
+               isLoggedIn ?
+                <Button onClick={onLogout} color="inherit">Deconnexion {user?.firstName}</Button>
+
+               :
+               <>
+                  <Button component={Link} to="/register" color="inherit">Inscris-Toi-Vite</Button>
+                 <Button component={Link} to="/login" color="inherit">Connecte-Toi</Button>
+
+               </>
+                 
+            }
+           
          </Toolbar>
       </AppBar>
 
